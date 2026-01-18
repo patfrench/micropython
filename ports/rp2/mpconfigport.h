@@ -62,6 +62,11 @@
 #define MICROPY_HW_USB_MSC (0)
 #endif
 
+// Enable USBTMC
+#ifndef MICROPY_HW_USB_USBTMC
+#define MICROPY_HW_USB_USBTMC (1)
+#endif
+
 #ifndef MICROPY_HW_ENABLE_USB_RUNTIME_DEVICE
 #define MICROPY_HW_ENABLE_USB_RUNTIME_DEVICE    (1) // Support machine.USBDevice
 #endif

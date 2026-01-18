@@ -30,10 +30,17 @@
 
 #include "mp_usbd.h"
 
+#if MICROPY_HW_USB_USBTMC
+#include "usbtmc_app.h"
+#endif
+
 #if !MICROPY_HW_ENABLE_USB_RUNTIME_DEVICE
 
 void mp_usbd_task(void) {
     tud_task_ext(0, false);
+    #if MICROPY_HW_USB_USBTMC
+    usbtmc_app_task_iter();
+    #endif
 }
 
 void mp_usbd_task_callback(mp_sched_node_t *node) {

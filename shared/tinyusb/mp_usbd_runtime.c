@@ -35,6 +35,10 @@
 #include "py/objstr.h"
 #include "py/runtime.h"
 
+#if MICROPY_HW_USB_USBTMC
+#include "usbtmc_app.h"
+#endif
+
 #if MICROPY_HW_ENABLE_USB_RUNTIME_DEVICE
 
 #ifndef NO_QSTR
@@ -532,6 +536,10 @@ static void mp_usbd_task_inner(void) {
     in_usbd_task = true;
 
     tud_task_ext(0, false);
+
+    #if MICROPY_HW_USB_USBTMC
+    usbtmc_app_task_iter();
+    #endif
 
     mp_obj_usb_device_t *usbd = MP_OBJ_TO_PTR(MP_STATE_VM(usbd));
 
